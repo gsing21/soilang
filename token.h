@@ -1,0 +1,106 @@
+#ifndef _TOKEN_H
+#define _TOKEN_H
+
+#include "utils.h"
+
+typedef enum {
+	// literal values
+	LITERAL_INT,
+	LITERAL_FLOAT,
+	LITERAL_STRING,
+	LITERAL_CHAR,
+
+	// Symbols
+    COMMA,
+    COLON,
+    SEMI_COLON,
+    DOUBLE_COLON,
+	LEFT_PAREN,
+	RIGHT_PAREN,
+	RIGHT_BRACKET,
+	LEFT_BRACKET,
+	RIGHT_SQUARE_BRACKET,
+	LEFT_SQUARE_BRACKET,
+	IDENTIFIER,
+
+	OP_INFERENCE,
+	OP_FUNC_RET,
+
+	OP_ADD,
+	OP_SUB,
+	OP_MUL,
+	OP_DIV,
+	OP_MOD,
+	OP_BIT_SHIFT_LEFT,
+	OP_BIT_SHIFT_RIGHT,
+	OP_BIT_AND_ADDRESS,
+	OP_BIT_XOR_NOT,
+	OP_BIT_OR,
+
+	OP_BIN_LOGICAL_AND,
+	OP_BIN_LOGICAL_OR,
+	OP_LOGICAL_NOT,
+	OP_BIN_EQUALS,
+	OP_BIN_NOT_EQUALS,
+	OP_BIN_LESS,
+	OP_BIN_LESS_EQUALS,
+	OP_BIN_GREATER,
+	OP_BIN_GREATER_EQUALS,
+
+	OP_ASSIGN,
+	OP_ADD_ASSIGN,
+	OP_SUB_ASSIGN,
+	OP_MUL_ASSIGN,
+	OP_DIV_ASSIGN,
+	OP_MOD_ASSIGN,
+
+	OP_BIT_AND_ASSIGN,
+	OP_BIT_OR_ASSIGN,
+	OP_BIT_XOR_ASSIGN,
+	OP_BIT_SHIFT_LEFT_ASSIGN,
+	OP_BIT_SHIFT_RIGHT_ASSIGN,
+	
+
+	OP_PTR,
+	OP_MEMBER_ACCESS,
+
+
+	// Keywords
+	KW_IF,
+	KW_WHILE,
+	KW_FOR,
+	KW_CAST,
+	KW_CASE,
+	KW_CONTINUE,
+	KW_DEFAULT,
+	KW_ELSE,
+	KW_BREAK,
+	KW_NULL,
+	KW_STRUCT,
+	KW_ENUM,
+	KW_TRUE,
+	KW_FALSE,
+	KW_SWITCH,
+	KW_CONST,
+    KW_RETURN,
+
+	// directives
+	DIR_IMPORT,
+	DIR_ASM,
+	UNKNOWN,
+
+	TOKEN_EOF
+
+
+} TokenType;
+
+typedef struct {
+    TokenType type;
+    String_View lexeme;
+    int col;
+    int line;
+} Token;
+
+char* cstr_from_token_type(TokenType type);
+       
+#endif 

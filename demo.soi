@@ -1,0 +1,93 @@
+#import "std.io";
+
+Point :: struct {
+    x: i32;
+    y: i32;
+}
+
+Direction :: enum {
+    North,
+    East,
+    South,
+    West
+}
+
+move :: (p: ^Point, dx: i32, dy: i32) -> void {
+    p.x += dx;
+    p.y += dy;
+}
+
+main :: () -> i32 {
+    print("Hello, world!");
+
+    point: Point;
+    point.x = 3;
+    point.y = 4;
+
+    p: ^Point = &point;
+    move(p, 2, -1);
+    print("Coordinates:", p.x, p.y);
+
+    direction := Direction.North;
+    marker: char = 'N';
+    scale: f32 = 1.5;
+    const limit: i32 = 10;
+
+    switch direction {
+        case Direction.North:
+            print("North", marker);
+            break;
+        default:
+            print("Other direction");
+            break;
+    }
+
+    coordinates: [2]i32;
+    coordinates[0] = p.x;
+    coordinates[1] = p.y;
+
+    for (i := 0; i < 2; i += 1) {
+        print(coordinates[i]);
+    }
+
+    distance := point.x * point.x + point.y * point.y;
+    distance -= 1;
+    distance *= 2;
+    distance /= 2;
+    distance %= limit;
+
+    if p != null && distance >= 0 {
+        print(distance);
+    } else if distance <= -1 || distance == 0 {
+        print(false);
+    } else {
+        print(true);
+    }
+
+    while distance > 0 {
+        distance -= 1;
+        if distance % 2 == 0 {
+            continue;
+        }
+    }
+
+    flags: u32 = 5;
+    flags = (flags << 2) | (flags >> 1);
+    flags = (flags & 7) ~ 3;
+    flags &= 7;
+    flags |= 1;
+    flags ~= 2;
+    flags <<= 1;
+    flags >>= 1;
+    flags = ~flags;
+
+    copy := p^;
+    print(copy.x, cast(i32) scale, !false);
+
+    // Example inline assembly directive.
+    #asm {
+        "nop";
+    }
+
+    return 0;
+}
